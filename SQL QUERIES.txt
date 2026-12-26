@@ -1,0 +1,313 @@
+1.Create Database
+
+CREATE DATABASE University_Management;
+
+2.Table Department
+
+CREATE TABLE Departments (
+    department_id INT PRIMARY KEY AUTO_INCREMENT,
+    department_name VARCHAR(100) NOT NULL,
+    department_code VARCHAR(20) UNIQUE,
+    office_location VARCHAR(100)
+);
+
+3.Table Students
+
+CREATE TABLE Students (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    registration_no VARCHAR(30) UNIQUE NOT NULL,
+    student_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(20),
+    gender VARCHAR(10),
+    admission_date DATE,
+    department_id INT,
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id)
+);
+
+4. Instructors Table
+CREATE TABLE Instructors (
+    instructor_id INT PRIMARY KEY AUTO_INCREMENT,
+    instructor_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(20),
+    department_id INT,
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id)
+);
+
+5.Courses Table
+CREATE TABLE Courses (
+    course_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_code VARCHAR(20) UNIQUE NOT NULL,
+    course_name VARCHAR(100) NOT NULL,
+    credit_hours INT NOT NULL,
+    department_id INT,
+    FOREIGN KEY (department_id)
+        REFERENCES Departments(department_id)
+);
+
+6. Semesters Table
+CREATE TABLE Semesters (
+    semester_id INT PRIMARY KEY AUTO_INCREMENT,
+    semester_name VARCHAR(50) NOT NULL,
+    academic_year VARCHAR(20) NOT NULL,
+    start_date DATE,
+    end_date DATE
+);
+
+7. Course_Offerings Table
+CREATE TABLE Course_Offerings (
+    offering_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_id INT NOT NULL,
+    instructor_id INT NOT NULL,
+    semester_id INT NOT NULL,
+    section VARCHAR(10),
+    FOREIGN KEY (course_id)
+        REFERENCES Courses(course_id),
+    FOREIGN KEY (instructor_id)
+        REFERENCES Instructors(instructor_id),
+    FOREIGN KEY (semester_id)
+        REFERENCES Semesters(semester_id)
+);
+
+8.Enrollments Table
+CREATE TABLE Enrollments (
+    enrollment_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_id INT NOT NULL,
+    offering_id INT NOT NULL,
+    enrollment_date DATE,
+    enrollment_status VARCHAR(20),
+    FOREIGN KEY (student_id)
+        REFERENCES Students(student_id),
+    FOREIGN KEY (offering_id)
+        REFERENCES Course_Offerings(offering_id),
+    UNIQUE (student_id, offering_id)
+);
+
+9. Results Table
+CREATE TABLE Results (
+    result_id INT PRIMARY KEY AUTO_INCREMENT,
+    enrollment_id INT NOT NULL UNIQUE,
+    total_marks DECIMAL(6,2),
+    obtained_marks DECIMAL(6,2),
+    grade VARCHAR(5),
+    FOREIGN KEY (enrollment_id)
+        REFERENCES Enrollments(enrollment_id)
+);
+
+------------INSERTING DATA------------
+
+
+
+1. Departments
+INSERT INTO Departments
+(department_id, department_name, department_code, office_location)
+VALUES
+(1, 'Computer Science', 'CS', 'Block A'),
+(2, 'Information Technology', 'IT', 'Block B'),
+(3, 'Mathematics', 'MATH', 'Block C'),
+(4, 'Software Engineering', 'SE', 'Block D');
+
+
+ 2. Students
+INSERT INTO Students
+(student_id, registration_no, student_name, email, phone, gender, admission_date, department_id)
+VALUES
+(1, 'CS-001', 'Ali Ahmed', 'ali@gmail.com', '03001234567', 'Male', '2025-09-01', 1),
+(2, 'CS-002', 'Sara Khan', 'sara@gmail.com', '03011234567', 'Female', '2025-09-02', 1),
+(3, 'IT-001', 'Usman Ali', 'usman@gmail.com', '03021234567', 'Male', '2025-09-03', 2),
+(4, 'IT-002', 'Ayesha Noor', 'ayesha@gmail.com', '03031234567', 'Female', '2025-09-04', 2),
+(5, 'MT-001', 'Hassan Raza', 'hassan@gmail.com', '03041234567', 'Male', '2025-09-05', 3),
+(6, 'SE-001', 'Fatima Noor', 'fatima@gmail.com', '03051234567', 'Female', '2025-09-06', 4),
+(7, 'CS-003', 'Ahmed Khan', 'ahmed@gmail.com', '03061234567', 'Male', '2025-09-07', 1),
+(8, 'SE-002', 'Zainab Ali', 'zainab@gmail.com', '03071234567', 'Female', '2025-09-08', 4);
+
+
+3. Instructors
+INSERT INTO Instructors
+(instructor_id, instructor_name, email, phone, department_id)
+VALUES
+(1, 'Dr. Imran Ahmed', 'imran@university.com', '03101234567', 1),
+(2, 'Ms. Sana Malik', 'sana@university.com', '03111234567', 2),
+(3, 'Dr. Kamran Ali', 'kamran@university.com', '03121234567', 3),
+(4, 'Mr. Bilal Khan', 'bilal@university.com', '03131234567', 4);
+
+
+ 4. Courses
+INSERT INTO Courses
+(course_id, course_code, course_name, credit_hours, department_id)
+VALUES
+(1, 'CS101', 'Programming Fundamentals', 3, 1),
+(2, 'CS102', 'Database Systems', 3, 1),
+(3, 'IT101', 'Computer Networks', 3, 2),
+(4, 'MATH101', 'Calculus', 3, 3),
+(5, 'SE101', 'Software Engineering', 3, 4),
+(6, 'SE102', 'Object Oriented Programming', 4, 4);
+
+
+5. Semesters
+INSERT INTO Semesters
+(semester_id, semester_name, academic_year, start_date, end_date)
+VALUES
+(1, 'Fall', '2025-2026', '2025-09-01', '2026-01-15'),
+(2, 'Spring', '2025-2026', '2026-02-01', '2026-06-15');
+
+
+6. Course_Offerings
+INSERT INTO Course_Offerings
+(offering_id, course_id, instructor_id, semester_id, section)
+VALUES
+(1, 1, 1, 1, 'A'),
+(2, 2, 1, 1, 'B'),
+(3, 3, 2, 1, 'A'),
+(4, 4, 3, 1, 'A'),
+(5, 1, 1, 2, 'A'),
+(6, 5, 2, 2, 'B'),
+(7, 6, 4, 2, 'A'),
+(8, 3, 2, 2, 'B');
+
+ 7. Enrollments
+INSERT INTO Enrollments
+(enrollment_id, student_id, offering_id, enrollment_date, enrollment_status)
+VALUES
+(1, 1, 1, '2025-09-05', 'Enrolled'),
+(2, 2, 1, '2025-09-05', 'Enrolled'),
+(3, 7, 2, '2025-09-06', 'Enrolled'),
+(4, 3, 3, '2025-09-06', 'Enrolled'),
+(5, 4, 3, '2025-09-07', 'Enrolled'),
+(6, 5, 4, '2025-09-07', 'Enrolled'),
+(7, 1, 5, '2026-02-05', 'Enrolled'),
+(8, 6, 6, '2026-02-06', 'Enrolled'),
+(9, 8, 7, '2026-02-06', 'Enrolled'),
+(10, 3, 8, '2026-02-07', 'Enrolled'),
+(11, 2, 5, '2026-02-07', 'Enrolled'),
+(12, 7, 1, '2025-09-08', 'Completed');
+
+
+8. Results
+INSERT INTO Results
+(result_id, enrollment_id, total_marks, obtained_marks, grade)
+VALUES
+(1, 1, 100, 85, 'A'),
+(2, 2, 100, 78, 'B'),
+(3, 3, 100, 90, 'A'),
+(4, 4, 100, 75, 'B'),
+(5, 5, 100, 88, 'A'),
+(6, 6, 100, 69, 'C'),
+(7, 7, 100, 92, 'A'),
+(8, 8, 100, 81, 'A'),
+(9, 9, 100, 73, 'B'),
+(10, 10, 100, 65, 'C'),
+(11, 11, 100, 87, 'A'),
+(12, 12, 100, 80, 'A');
+
+
+----------UNION ALL----------
+SELECT 'Departments' AS Table_Name, COUNT(*) AS Total_Records FROM Departments
+UNION ALL
+SELECT 'Students', COUNT(*) FROM Students
+UNION ALL
+SELECT 'Instructors', COUNT(*) FROM Instructors
+UNION ALL
+SELECT 'Courses', COUNT(*) FROM Courses
+UNION ALL
+SELECT 'Semesters', COUNT(*) FROM Semesters
+UNION ALL
+SELECT 'Course_Offerings', COUNT(*) FROM Course_Offerings
+UNION ALL
+SELECT 'Enrollments', COUNT(*) FROM Enrollments
+UNION ALL
+SELECT 'Results', COUNT(*) FROM Results;
+
+------INNER JOIN----
+
+SELECT
+    Students.student_name,
+    Departments.department_name
+FROM Students
+INNER JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+-----LEFT JOIN------
+
+SELECT
+    Students.student_name,
+    Students.registration_no,
+    Students.email,
+    Students.phone,
+    Departments.department_name,
+    Departments.department_code,
+    Departments.office_location
+FROM Students
+LEFT JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+----RIGHT JOIN----
+
+SELECT
+    Students.student_name,
+    Students.registration_no,
+    Students.email,
+    Departments.department_name,
+    Departments.department_code,
+    Departments.office_location
+FROM Students
+RIGHT JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+
+-----FULL OUTER----
+
+SELECT
+    Students.student_name,
+    Students.registration_no,
+    Departments.department_name,
+    Departments.department_code
+FROM Students
+LEFT JOIN Departments
+ON Students.department_id = Departments.department_id
+
+UNION
+
+SELECT
+    Students.student_name,
+    Students.registration_no,
+    Departments.department_name,
+    Departments.department_code
+FROM Students
+RIGHT JOIN Departments
+ON Students.department_id = Departments.department_id;
+
+
+----MULTIPLE JOIN-----
+
+SELECT
+    Students.student_name,
+    Courses.course_name,
+    Courses.course_code,
+    Enrollments.enrollment_status
+FROM Students
+
+INNER JOIN Enrollments
+ON Students.student_id = Enrollments.student_id
+
+INNER JOIN Course_Offerings
+ON Enrollments.offering_id = Course_Offerings.offering_id
+
+INNER JOIN Courses
+ON Course_Offerings.course_id = Courses.course_id;
+
+-----GROUP BY -----
+
+
+SELECT
+    department_id,
+    COUNT(student_id) AS total_students
+FROM Students
+GROUP BY department_id;
+
+
+----HAVING----
+
