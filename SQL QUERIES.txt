@@ -310,4 +310,9 @@ GROUP BY department_id;
 
 
 ----HAVING----
-
+SELECT
+    department_id,
+    COUNT(student_id) AS total_students
+FROM Students
+GROUP BY department_id
+HAVING COUNT(student_id) > 1;
